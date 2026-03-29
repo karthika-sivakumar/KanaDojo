@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katakana Practice | KanaDojo</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+<h1>KanaDojo</h1>
+<p>Katakana Writing Practice</p>
+</header>
+
+<main class="practice-container">
+    
+
+<div class="practice-card">
+
+<h2 id="kanaChar">ア</h2>
+<p id="romaji">a</p>
+<!--<p id="progress">Character 1 / 46</p> -->
+<div class="progress-container">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+<p id="progress">1 / 46</p>
+
+<!-- <button class="btn" onclick="playSound()">🔊 Play Sound</button> -->
+
+<button class="btn" onclick="playSound(document.getElementById('kanaChar').textContent)">
+🔊 Play Sound
+</button>
+
+</div>
+
+
+<div class="stroke-box">
+<p>Stroke Order</p>
+<!--<img src="assets/stroke/a.gif">-->
+</div>
+
+<div class="canvas-box">
+<canvas id="drawCanvas"></canvas>
+</div>
+
+<div class="controls">
+
+<button class="btn" onclick="undoStep()">Undo</button>
+
+<button class="btn" onclick="clearCanvas()">Clear</button>
+
+<button class="btn" onclick="nextKatakana()">Next</button>
+
+</div>
+
+</main>
+
+<footer>
+<p><a href="index.html">⬅ Back to Home</a></p>
+</footer>
+
+<script src="js/canvas.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

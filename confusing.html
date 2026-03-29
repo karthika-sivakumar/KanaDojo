@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confusing Kana | KanaDojo</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+<h1>KanaDojo</h1>
+<p>Confusing Characters Training</p>
+</header>
+
+<main class="practice-container">
+
+<div class="confusing-box">
+
+<div class="kana-card">
+<h2 id="kana1"></h2>
+<p id="romaji1"></p>
+</div>
+
+<div class="kana-card">
+<h2 id="kana2"></h2>
+<p id="romaji2"></p>
+</div>
+
+</div>
+
+<div class="canvas-box">
+<canvas id="drawCanvas"></canvas>
+</div>
+
+<div class="controls">
+
+<button class="btn" onclick="undoStep()">Undo</button>
+
+<button class="btn" onclick="clearCanvas()">Clear</button>
+
+<button class="btn" onclick="nextConfusing()">Next Pair</button>
+
+</div>
+
+</main>
+
+<footer>
+<p><a href="index.html">⬅ Back to Home</a></p>
+</footer>
+
+<script src="js/canvas.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
