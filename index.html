@@ -12,8 +12,13 @@
 <body>
 
 <header>
+
 <h1>KanaDojo</h1>
 <p>Practice Hiragana & Katakana Writing</p>
+
+<!-- User navigation -->
+<nav id="userNav"></nav>
+
 </header>
 
 <main class="home-container">
@@ -42,7 +47,7 @@
 
 <div class="card">
 <h2>Game Mode</h2>
-<p>Test your kana knowledge with a timer!</p>
+<p>Test your kana knowledge with a timer.</p>
 <a href="game.html" class="btn">Play Game</a>
 </div>
 
@@ -53,11 +58,84 @@
 </footer>
 
 <script src="js/app.js"></script>
+<script src="js/auth.js"></script>
 
 <script>
-function startGame() {
-  window.location.href = "game.html";
+
+// Get navigation container
+const userNav = document.getElementById("userNav");
+
+// Check whether a user is logged in
+const currentUser = localStorage.getItem("currentUser");
+
+// Display navigation based on login status
+if(currentUser){
+
+userNav.innerHTML = `
+<span>👤 Welcome, ${currentUser}</span>
+<a href="#" class="btn" onclick="logout()">Logout</a>
+`;
+
+}else{
+
+userNav.innerHTML = `
+<a href="login.html" class="btn">Login</a>
+<a href="signup.html" class="btn">Sign Up</a>
+`;
+
 }
+
+// Logout user
+function logout(){
+
+localStorage.removeItem("currentUser");
+window.location.href = "login.html";
+
+}
+
+// Restrict pages that require login
+function checkLogin(event,page){
+
+const user = localStorage.getItem("currentUser");
+
+if(!user){
+
+event.preventDefault();
+
+alert("Please login to continue.");
+
+window.location.href = "login.html";
+
+}else{
+
+window.location.href = page;
+
+}
+
+}
+
+// Apply login check to practice and game pages
+document.querySelectorAll(".home-container a.btn").forEach(link=>{
+
+const href = link.getAttribute("href");
+
+if(
+href &&
+href !== "chart.html" &&
+href !== "login.html" &&
+href !== "signup.html"
+){
+
+link.addEventListener("click",function(e){
+
+checkLogin(e,href);
+
+});
+
+}
+
+});
+
 </script>
 
 </body>
